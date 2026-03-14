@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sagar Kandel - Civil Engineering student focusing on structural engineering, digital twins, and project management.">
+    <meta property="og:title" content="Sagar Kandel | Portfolio">
+    <meta property="og:description"
+        content="Civil Engineering student focusing on structural engineering, digital twins, and project management.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kandelsagar.com/">
+    <title>Sagar Kandel | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        surface: '#111111',
+                        surfaceHover: '#1a1a1a',
+                        border: '#222222',
+                    },
+                    transitionDuration: {
+                        '700': '700ms',
+                        '1000': '1000ms',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow: hidden;
+            /* Prevent scrolling during intro/home */
+        }
+
+        /* Typography refinements */
+        p {
+            line-height: 1.6;
+        }
+
+        /* Subtle background noise/stars effect matching the 3rd image */
+        .bg-stars {
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            background-size: 100% 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* View transition classes */
+        .view-hidden {
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+            transform: translateY(10px);
+        }
+
+        .view-visible {
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Intro specific */
+        .intro-text {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+
+        .intro-text.show {
+            opacity: 1;
+        }
+
+        /* Card styles matching "Genius" image */
+        .genius-card {
+            background: linear-gradient(180deg, rgba(24, 24, 27, 0.8) 0%, rgba(14, 14, 16, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .genius-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Icon styles matching 2nd image */
+        .squircle-icon {
+            border-radius: 1.25rem;
+            /* ~20px rounded */
+            background-color: #111111;
+            border: 1px solid #222222;
+            transition: all 0.3s ease;
+        }
+
+        .squircle-icon:hover {
+            background-color: #1a1a1a;
+            border-color: #333333;
+            transform: scale(1.05);
+        }
+
+        /* Navbar pill */
+        .nav-pill {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="antialiased h-screen w-screen relative flex items-center justify-center bg-stars">
+
+    <!-- 1. INTRO SEQUENCE -->
+    <div id="view-intro"
+        class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition-opacity duration-1000">
+        <div class="relative flex items-center justify-center w-full h-full">
+            <h1 id="intro-name" class="intro-text text-xl md:text-2xl font-medium tracking-wide text-gray-200">Sagar
+                Kandel</h1>
+            <h2 id="intro-tagline" class="intro-text text-lg md:text-xl font-light tracking-wider text-gray-400">
+                Pursuing Civil Engineering</h2>
+        </div>
+        <button id="skip-intro"
+            class="absolute bottom-10 px-6 py-2 text-sm text-gray-500 hover:text-white transition-all border border-gray-800 hover:border-gray-500 rounded-full opacity-0 translate-y-4 duration-700 z-[60]">Skip
+            Intro</button>
+    </div>
+
+    <!-- 2. HOME PAGE (Icons) -->
+    <div id="view-home"
+        class="fixed inset-0 z-40 flex items-center justify-center view-hidden transition-all duration-1000 bg-black">
+        <div class="flex gap-4 md:gap-6">
+            <!-- About -->
+            <button onclick="navigateTo('about')"
+                class="squircle-icon w-16 h-16 md:w-20 md:h-20 flex flex-col items-center justify-center group relative cursor-pointer focus:outline-none">
+                <i class="ph ph-user text-2xl md:text-3xl text-gray-400 group-hover:text-white transition-colors"></i>
+                <span
+                    class="absolute -bottom-8 opacity-0 group-hover:opacity-100 text-[10px] md:text-xs text-gray-400 transition-opacity whitespace-nowrap">About</span>
+            </button>
+
+            <!-- Projects -->
+            <button onclick="navigateTo('projects')"
+                class="squircle-icon w-16 h-16 md:w-20 md:h-20 flex flex-col items-center justify-center group relative cursor-pointer focus:outline-none">
+                <i
+                    class="ph ph-briefcase text-2xl md:text-3xl text-gray-400 group-hover:text-white transition-colors"></i>
+                <span
+                    class="absolute -bottom-8 opacity-0 group-hover:opacity-100 text-[10px] md:text-xs text-gray-400 transition-opacity whitespace-nowrap">Projects</span>
+            </button>
+
+            <!-- Blog -->
+            <button onclick="navigateTo('blog')"
+                class="squircle-icon w-16 h-16 md:w-20 md:h-20 flex flex-col items-center justify-center group relative cursor-pointer focus:outline-none">
+                <i
+                    class="ph ph-article text-2xl md:text-3xl text-gray-400 group-hover:text-white transition-colors"></i>
+                <span
+                    class="absolute -bottom-8 opacity-0 group-hover:opacity-100 text-[10px] md:text-xs text-gray-400 transition-opacity whitespace-nowrap">Blog</span>
+            </button>
+
+            <!-- Resources -->
+            <button onclick="navigateTo('resources')"
+                class="squircle-icon w-16 h-16 md:w-20 md:h-20 flex flex-col items-center justify-center group relative cursor-pointer focus:outline-none">
+                <i class="ph ph-folder text-2xl md:text-3xl text-gray-400 group-hover:text-white transition-colors"></i>
+                <span
+                    class="absolute -bottom-8 opacity-0 group-hover:opacity-100 text-[10px] md:text-xs text-gray-400 transition-opacity whitespace-nowrap">Resources</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. CONTENT PAGES -->
+    <div id="view-content"
+        class="fixed inset-0 z-30 flex flex-col items-center view-hidden transition-all duration-700 bg-black pt-6">
+
+        <!-- Icon-only Top Navbar -->
+        <nav
+            class="nav-pill rounded-full px-4 sm:px-6 py-3 flex items-center gap-4 sm:gap-6 md:gap-8 shadow-lg z-50 fixed top-6">
+            <button onclick="navigateTo('home')" class="nav-btn group" data-target="home">
+                <i class="ph ph-house text-xl text-gray-500 group-hover:text-white transition-colors"></i>
+            </button>
+            <div class="w-px h-5 bg-gray-800"></div>
+            <button onclick="navigateTo('about')" class="nav-btn group" data-target="about">
+                <i class="ph ph-user text-xl text-gray-500 group-hover:text-white transition-colors"></i>
+            </button>
+            <button onclick="navigateTo('projects')" class="nav-btn group" data-target="projects">
+                <i class="ph ph-briefcase text-xl text-gray-500 group-hover:text-white transition-colors"></i>
+            </button>
+            <button onclick="navigateTo('blog')" class="nav-btn group" data-target="blog">
+                <i class="ph ph-article text-xl text-gray-500 group-hover:text-white transition-colors"></i>
+            </button>
+            <button onclick="navigateTo('resources')" class="nav-btn group" data-target="resources">
+                <i class="ph ph-folder text-xl text-gray-500 group-hover:text-white transition-colors"></i>
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="w-full h-full overflow-y-auto pt-24 pb-20 px-4 flex justify-center">
+            <div class="w-full max-w-4xl relative">
+
+                <!-- ABOUT SECTION -->
+                <section id="content-about"
+                    class="content-section absolute w-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <div class="text-center mb-12 flex flex-col items-center">
+                        <h1 class="text-3xl md:text-4xl font-semibold mb-2">Sagar Kandel</h1>
+                        <p class="text-gray-400 text-lg">Civil Engineering & Technology</p>
+
+                        <!-- Added Biography Text -->
+                        <p class="mt-6 text-gray-300 max-w-2xl text-base md:text-lg leading-relaxed text-justify">
+                            I am Sagar Kandel, a civil engineering student dedicated to structural engineering and
+                            project management. I apply advanced technologies like AI and drone photogrammetry to
+                            infrastructure challenges, with a proven track record that includes leading the
+                            award-winning "Acme Coaster" project and mapping historical landmarks in 3D.
+                        </p>
+
+                        <!-- Social Links -->
+                        <div class="mt-12 text-center w-full">
+                            <p class="text-gray-400 text-sm tracking-wider uppercase mb-1">Nice to Meet You</p>
+                            <h3 class="text-2xl font-medium text-white mb-6">Let's Connect</h3>
+                        </div>
+
+                        <div class="flex justify-center items-center gap-4 flex-wrap pb-8 w-full">
+                            <a href="https://www.linkedin.com/in/sagarkandelsk" target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group hover:-translate-y-1">
+                                <i
+                                    class="ph ph-linkedin-logo text-xl text-[#0A66C2] group-hover:scale-110 transition-transform"></i>
+                                <span
+                                    class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">LinkedIn</span>
+                            </a>
+                            <a href="https://instagram.com/sagarkandel_official" target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group hover:-translate-y-1">
+                                <i
+                                    class="ph ph-instagram-logo text-xl text-[#E1306C] group-hover:scale-110 transition-transform"></i>
+                                <span
+                                    class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Instagram</span>
+                            </a>
+                            <a href="https://x.com/cesagarkandel" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group hover:-translate-y-1">
+                                <i
+                                    class="ph ph-x-logo text-xl text-white group-hover:scale-110 transition-transform"></i>
+                                <span
+                                    class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">X</span>
+                            </a>
+                            <a href="mailto:ce.sagarkandel@gmail.com"
+                                class="flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group hover:-translate-y-1">
+                                <i
+                                    class="ph ph-envelope-simple text-xl text-gray-300 group-hover:scale-110 transition-transform"></i>
+                                <span
+                                    class="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Skills Card -->
+                        <div class="genius-card p-8">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
+                                    <i class="ph ph-wrench text-xl text-gray-300"></i>
+                                </div>
+                                <h3 class="text-xl font-medium">Skills</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div
+                                    class="p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <i class="ph ph-compass-tool text-blue-400 text-xl"></i>
+                                        <span class="text-gray-200">AutoCAD</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <i class="ph ph-drone text-purple-400 text-xl"></i>
+                                        <span class="text-gray-200">Drone Mapping</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <i class="ph ph-paint-brush text-pink-400 text-xl"></i>
+                                        <span class="text-gray-200">Canva</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <i class="ph ph-robot text-emerald-400 text-xl"></i>
+                                        <span class="text-gray-200">AI-Assisted Web Dev</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interests Card -->
+                        <div class="genius-card p-8">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
+                                    <i class="ph ph-star text-xl text-gray-300"></i>
+                                </div>
+                                <h3 class="text-xl font-medium">Interests</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Structures</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Digital
+                                    Twin</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Technology</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Books</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Guitar</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Hiking</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">Swimming</span>
+                                <span
+                                    class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">AI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- PROJECTS SECTION -->
+                <section id="content-projects"
+                    class="content-section absolute w-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-semibold mb-2">Projects & Achievements</h2>
+                        <p class="text-gray-400">Bridging civil engineering with modern technology.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8">
+                        <!-- Project 1 (Moved to Top) -->
+                        <a href="projects/tops2025.html"
+                            class="genius-card p-6 md:p-8 flex flex-col gap-6 cursor-pointer group hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(0,0,0,0.7)] transition-all h-full block"
+                            style="text-decoration: none;">
+                            <div
+                                class="w-full aspect-video bg-black rounded-xl border border-white/10 flex items-center justify-center relative overflow-hidden">
+                                <i
+                                    class="ph ph-trophy text-4xl text-gray-600 group-hover:text-yellow-500 transition-colors"></i>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-tr from-yellow-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-xs">Award
+                                        Winner</span>
+                                </div>
+                                <h3
+                                    class="text-xl md:text-2xl font-medium mb-3 text-white group-hover:text-yellow-400 transition-colors">
+                                    Acme Coaster (TOPS 2025)</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+                                    Pioneered the design of Nepal's first Mountain Coaster, securing the top prize among
+                                    national competitors. Click to view project details.
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- Project 2 -->
+                        <a href="projects/sdoflab.html"
+                            class="genius-card p-6 md:p-8 flex flex-col gap-6 cursor-pointer group hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(0,0,0,0.7)] transition-all h-full block"
+                            style="text-decoration: none;">
+                            <div
+                                class="w-full aspect-video bg-black rounded-xl border border-white/10 flex items-center justify-center relative overflow-hidden">
+                                <i
+                                    class="ph ph-graph text-4xl text-gray-600 group-hover:text-purple-500 transition-colors"></i>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs">Structural
+                                        Analysis</span>
+                                </div>
+                                <h3
+                                    class="text-xl md:text-2xl font-medium mb-3 text-white group-hover:text-purple-400 transition-colors">
+                                    Seismic Response Simulation</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+                                    I built this to explore how the damping works in SDOF system. Click to read the
+                                    brief and access the simulator app.
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- Project 3 -->
+                        <a href="projects/baghbhairab.html"
+                            class="genius-card p-6 md:p-8 flex flex-col gap-6 cursor-pointer group hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(0,0,0,0.7)] transition-all h-full block"
+                            style="text-decoration: none;">
+                            <div
+                                class="w-full aspect-video bg-black rounded-xl border border-white/10 flex items-center justify-center relative overflow-hidden">
+                                <i
+                                    class="ph ph-drone text-4xl text-gray-600 group-hover:text-blue-500 transition-colors"></i>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs">Drone
+                                        Photogrammetry</span>
+                                </div>
+                                <h3
+                                    class="text-xl md:text-2xl font-medium mb-3 text-white group-hover:text-blue-400 transition-colors">
+                                    BaghBhairab Temple 3D Model</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+                                    Created a millimeter-accurate 3D structural model bridging field data acquisition
+                                    with finite element analysis.
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- Project 4 -->
+                        <a href="https://github.com/dev-sagarkandel/personalPortfolio" target="_blank"
+                            rel="noopener noreferrer"
+                            class="genius-card p-6 md:p-8 flex flex-col gap-6 cursor-pointer group hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(0,0,0,0.7)] transition-all h-full block"
+                            style="text-decoration: none;">
+                            <div
+                                class="w-full aspect-video bg-black rounded-xl border border-white/10 flex items-center justify-center relative overflow-hidden">
+                                <i
+                                    class="ph ph-code text-4xl text-gray-600 group-hover:text-emerald-500 transition-colors"></i>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">Web
+                                        Development</span>
+                                </div>
+                                <h3
+                                    class="text-xl md:text-2xl font-medium mb-3 text-white group-hover:text-emerald-400 transition-colors">
+                                    AI-Assisted Web Development</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+                                    Built this entire portfolio integrating AI-powered coding agents to accelerate web
+                                    development and structure. Click to view the GitHub repository.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- BLOG SECTION -->
+                <section id="content-blog"
+                    class="content-section absolute w-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-semibold mb-2">Blog</h2>
+                        <p class="text-gray-400">Thoughts on structures, tech, and life.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Linked Blog Card -->
+                        <a href="blog/drone-surveying.html"
+                            class="genius-card p-6 flex flex-col cursor-pointer hover:bg-white/5 transition-colors group"
+                            style="text-decoration: none;">
+                            <span class="text-xs text-gray-500 mb-3">Oct 24, 2026</span>
+                            <h3 class="text-lg font-medium mb-2 text-white group-hover:text-blue-400 transition-colors">
+                                The Future of Drone Surveying in Nepal</h3>
+                            <p class="text-sm text-gray-400 mb-4 flex-grow">Exploring how accessible UAV technology is
+                                transforming topographic mapping in challenging terrains.</p>
+                            <div
+                                class="flex items-center text-sm text-gray-300 gap-1 mt-auto group-hover:text-white transition-colors">
+                                Read article <i class="ph ph-arrow-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- TOPS 2025 Blog Card -->
+                        <a href="blog/tops2025.html"
+                            class="genius-card p-6 flex flex-col cursor-pointer hover:bg-white/5 transition-colors group"
+                            style="text-decoration: none;">
+                            <span class="text-xs text-gray-500 mb-3">Jul 2025</span>
+                            <h3 class="text-lg font-medium mb-2 text-white group-hover:text-blue-400 transition-colors">
+                                Revolutionizing Adventure Tourism</h3>
+                            <p class="text-sm text-gray-400 mb-4 flex-grow">Leading the "Acme Coaster" team to victory
+                                at TOPS 2025 and exploring local adventure tourism potential.</p>
+                            <div
+                                class="flex items-center text-sm text-gray-300 gap-1 mt-auto group-hover:text-white transition-colors">
+                                Read article <i class="ph ph-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- RESOURCES SECTION -->
+                <section id="content-resources"
+                    class="content-section absolute w-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-semibold mb-2">Resources</h2>
+                        <p class="text-gray-400">Curated links, books, and tools.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="genius-card p-5 flex items-center gap-4 cursor-pointer">
+                            <div
+                                class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                                <i class="ph ph-book-open text-xl text-gray-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-200">Structural Reading List</h4>
+                                <p class="text-xs text-gray-500">My favorite books on engineering</p>
+                            </div>
+                        </div>
+                        <div class="genius-card p-5 flex items-center gap-4 cursor-pointer">
+                            <div
+                                class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                                <i class="ph ph-download-simple text-xl text-gray-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-200">AutoCAD Cheatsheet</h4>
+                                <p class="text-xs text-gray-500">Quick shortcuts and macros</p>
+                            </div>
+                        </div>
+                        <div class="genius-card p-5 flex items-center gap-4 cursor-pointer">
+                            <div
+                                class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                                <i class="ph ph-link text-xl text-gray-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-200">Drone Mapping Tools</h4>
+                                <p class="text-xs text-gray-500">Software stack recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM Elements
+        const viewIntro = document.getElementById('view-intro');
+        const viewHome = document.getElementById('view-home');
+        const viewContent = document.getElementById('view-content');
+
+        const introName = document.getElementById('intro-name');
+        const introTagline = document.getElementById('intro-tagline');
+
+        const contentSections = document.querySelectorAll('.content-section');
+        const navBtns = document.querySelectorAll('.nav-btn');
+
+        const skipIntroBtn = document.getElementById('skip-intro');
+
+        // State
+        let currentSection = null;
+
+        // 1. Run Intro Sequence or Check Hash Routing
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.replace('#', '');
+            const validSections = ['home', 'about', 'projects', 'blog', 'resources'];
+
+            // Determine if the page was just reloaded
+            const navEntries = performance.getEntriesByType("navigation");
+            let isReload = false;
+            if (navEntries.length > 0 && navEntries[0].type === "reload") {
+                isReload = true;
+            } else if (performance.navigation && performance.navigation.type === 1) {
+                isReload = true;
+            }
+
+            // Intro has played if it's in sessionStorage AND it's not a reload
+            let introPlayed = sessionStorage.getItem('introPlayed') === 'true';
+            let currentHash = hash;
+
+            if (isReload) {
+                introPlayed = false; // Force play on reload
+                sessionStorage.removeItem('introPlayed'); // Reset the state
+                currentHash = ''; // Ignore hash to force intro sequence
+                window.history.replaceState(null, null, window.location.pathname); // Clean the URL properly
+            }
+
+            const bypassIntro = () => {
+                viewIntro.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling base
+
+                if (currentHash && validSections.includes(currentHash)) {
+                    if (currentHash === 'home') {
+                        showHome();
+                    } else {
+                        // Start hidden so navigateTo can animate it properly
+                        viewHome.classList.remove('view-visible');
+                        viewHome.classList.add('view-hidden');
+                        navigateTo(currentHash);
+                    }
+                } else {
+                    showHome();
+                }
+            };
+
+            if (introPlayed || (currentHash && validSections.includes(currentHash))) {
+                bypassIntro();
+            } else {
+                // Normal Intro Sequence
+                let introRunning = true;
+
+                const finishIntro = () => {
+                    if (!introRunning) return;
+                    introRunning = false;
+                    sessionStorage.setItem('introPlayed', 'true');
+                    viewIntro.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => {
+                        viewIntro.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        showHome();
+                    }, 1000);
+                };
+
+                // Show skip button shortly after load
+                setTimeout(() => {
+                    if (introRunning && skipIntroBtn) {
+                        skipIntroBtn.classList.remove('opacity-0', 'translate-y-4');
+                    }
+                }, 1000);
+
+                if (skipIntroBtn) {
+                    skipIntroBtn.addEventListener('click', () => {
+                        finishIntro();
+                    });
+                }
+
+                setTimeout(() => {
+                    if (!introRunning) return;
+                    introName.classList.add('show');
+
+                    setTimeout(() => {
+                        if (!introRunning) return;
+                        introName.classList.remove('show');
+
+                        setTimeout(() => {
+                            if (!introRunning) return;
+                            introTagline.classList.add('show');
+
+                            setTimeout(() => {
+                                if (!introRunning) return;
+                                introTagline.classList.remove('show');
+
+                                setTimeout(() => {
+                                    finishIntro();
+                                }, 800);
+                            }, 2500); // Tagline display duration
+                        }, 500);
+                    }, 2000); // Name display duration
+                }, 500);
+            }
+        });
+
+        // 2. Navigation Logic
+        function showHome() {
+            // Hide content view
+            viewContent.classList.remove('view-visible');
+            viewContent.classList.add('view-hidden');
+
+            // Hide all specific sections
+            contentSections.forEach(sec => {
+                sec.classList.remove('opacity-100', 'pointer-events-auto', 'relative');
+                sec.classList.add('opacity-0', 'pointer-events-none', 'absolute');
+            });
+            currentSection = null;
+
+            // Show home icons
+            setTimeout(() => {
+                viewHome.classList.remove('view-hidden');
+                viewHome.classList.add('view-visible');
+            }, 300); // small delay for smoothness
+
+            // Update URL hash
+            window.history.replaceState(null, null, '#home');
+        }
+
+        function navigateTo(sectionId) {
+            if (sectionId === 'home') {
+                showHome();
+                return;
+            }
+
+            // Update URL hash without jumping
+            window.history.replaceState(null, null, `#${sectionId}`);
+
+            // Hide Home view if we are coming from it
+            if (viewHome.classList.contains('view-visible')) {
+                viewHome.classList.remove('view-visible');
+                viewHome.classList.add('view-hidden');
+            }
+
+            // Update Navbar highlighting
+            navBtns.forEach(btn => {
+                const icon = btn.querySelector('i');
+                if (btn.dataset.target === sectionId) {
+                    icon.classList.remove('text-gray-500');
+                    icon.classList.add('text-white');
+                } else {
+                    icon.classList.add('text-gray-500');
+                    icon.classList.remove('text-white');
+                }
+            });
+
+            // Show Content View Wrapper (if not already visible)
+            if (viewContent.classList.contains('view-hidden')) {
+                setTimeout(() => {
+                    viewContent.classList.remove('view-hidden');
+                    viewContent.classList.add('view-visible');
+                }, 300);
+            }
+
+            // Switch Sections
+            contentSections.forEach(sec => {
+                if (sec.id === `content-${sectionId}`) {
+                    // Delay showing new section slightly to allow old one to fade
+                    setTimeout(() => {
+                        sec.classList.remove('absolute', 'opacity-0', 'pointer-events-none');
+                        sec.classList.add('relative', 'opacity-100', 'pointer-events-auto');
+                    }, 300);
+                } else {
+                    sec.classList.remove('relative', 'opacity-100', 'pointer-events-auto');
+                    sec.classList.add('absolute', 'opacity-0', 'pointer-events-none');
+                }
+            });
+
+            // Reset scroll position
+            viewContent.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+
+            currentSection = sectionId;
+        }
+    </script>
+</body>
+
+</html>

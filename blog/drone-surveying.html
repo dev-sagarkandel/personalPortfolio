@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Exploring how accessible UAV technology is transforming topographic mapping in challenging terrains in Nepal.">
+    <meta property="og:title" content="The Future of Drone Surveying in Nepal | Sagar Kandel">
+    <meta property="og:description"
+        content="Exploring how accessible UAV technology is transforming topographic mapping in challenging terrains in Nepal.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kandelsagar.com/20260310SagarKandel.html">
+    <title>The Future of Drone Surveying in Nepal | Sagar Kandel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        surface: '#111111',
+                        surfaceHover: '#1a1a1a',
+                        border: '#222222',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            /* Subtle background noise/stars effect */
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            background-size: 100% 100%;
+            background-attachment: fixed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Navbar pill */
+        .nav-pill {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .genius-card {
+            background: linear-gradient(180deg, rgba(24, 24, 27, 0.8) 0%, rgba(14, 14, 16, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Markdown styling for the blog content */
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            color: #9ca3af;
+            /* text-gray-400 */
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .blog-content h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            /* text-gray-100 */
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content blockquote {
+            border-left: 4px solid #3b82f6;
+            /* blue-500 */
+            padding-left: 1rem;
+            font-style: italic;
+            color: #d1d5db;
+            /* text-gray-300 */
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .blog-content h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content h4 {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #e5e7eb;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .blog-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-content img {
+            border-radius: 12px;
+            margin: 2rem 0;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="antialiased w-full relative flex flex-col items-center pt-6 min-h-screen">
+
+    <!-- Icon-only Top Navbar linking back to main site with hashes -->
+    <nav
+        class="nav-pill rounded-full px-4 sm:px-6 py-3 flex items-center gap-4 sm:gap-6 md:gap-8 shadow-lg z-50 fixed top-6">
+        <a href="../index.html#home" class="group transition-colors">
+            <i class="ph ph-house text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <div class="w-px h-5 bg-gray-800"></div>
+        <a href="../index.html#about" class="group transition-colors">
+            <i class="ph ph-user text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <a href="../index.html#projects" class="group transition-colors">
+            <i class="ph ph-briefcase text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <a href="../index.html#blog" class="group transition-colors">
+            <!-- Highlight blog icon as active -->
+            <i class="ph ph-article text-xl text-white"></i>
+        </a>
+        <a href="../index.html#resources" class="group transition-colors">
+            <i class="ph ph-folder text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-3xl overflow-y-auto pt-24 pb-20 px-6">
+
+        <a href="../index.html#blog"
+            class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors mb-10">
+            <i class="ph ph-arrow-left"></i> Back to Portfolio
+        </a>
+
+        <article class="genius-card p-8 md:p-12">
+            <!-- Blog Header -->
+            <header class="mb-10 pb-10 border-b border-white/10">
+                <span
+                    class="inline-block px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs mb-4">Technology
+                    & Mapping</span>
+                <h1 class="text-3xl md:text-5xl font-semibold mb-6 leading-tight text-white">The Future of Drone
+                    Surveying in Nepal</h1>
+
+                <div class="flex items-center gap-4 mt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center border border-gray-700">
+                        <i class="ph ph-user text-gray-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-200">Sagar Kandel</p>
+                        <p class="text-xs text-gray-500">October 24, 2026 • 5 min read</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Blog Content -->
+            <div class="blog-content">
+                <p>
+                    Nepal is defined by its breathtaking, rugged topography. While the Himalayas and the steep hills
+                    provide an unmatched natural beauty, they pose a formidable challenge for civil engineering and
+                    infrastructure development. Traditional surveying methods—often relying on theodolites, total
+                    stations, and manual terrain trekking—are not just time-consuming; in many parts of the country,
+                    they are genuinely hazardous.
+                </p>
+
+                <p>
+                    Enter Unmanned Aerial Vehicles (UAVs), more commonly known as drones. In recent years, the adoption
+                    of drone photogrammetry in Nepal has begun shifting from a luxury technological novelty to an
+                    absolute necessity in modern engineering planning.
+                </p>
+
+                <h2>The Topographical Challenge</h2>
+                <p>
+                    Conducting a preliminary survey for a new highway alignment or a hydropower project in rural Nepal
+                    historically required weeks of groundwork. Survey teams faced steep inclines, dense forests, and
+                    unpredictable weather, drastically slowing down project timelines and driving up preliminary costs.
+                </p>
+
+                <blockquote>
+                    "What used to take a team of five surveyors two weeks to measure manually can now be mapped in a
+                    single morning flight with centimeter-level accuracy."
+                </blockquote>
+
+                <h2>Rise of Photogrammetry and Digital Twins</h2>
+                <p>
+                    The magic of drone surveying isn't just in the flying camera—it’s in the data processing. Software
+                    like AutoCAD paired with photogrammetry engines (such as Agisoft Metashape or Pix4D) allow us to
+                    stitch together thousands of high-resolution aerial photographs into highly accurate 3D point clouds
+                    and orthomosaic maps.
+                </p>
+                <p>
+                    By creating these "Digital Twins," engineers can conduct highly detailed structural and terrain
+                    analyses from their desks. We can calculate cut-and-fill volumes, monitor landslide-prone zones
+                    safely from a distance, and integrate models directly into BIM (Building Information Modeling)
+                    workflows.
+                </p>
+
+                <h2>Precision from Above: Drone Mapping the Historic BaghBhairab Temple</h2>
+                <p>
+                    The intersection of historic preservation and modern structural engineering requires highly accurate
+                    data. To extract precise architectural dimensions of the BaghBhairab Temple for structural analysis,
+                    I conducted a comprehensive drone photogrammetry project. This allowed me to bridge the gap between
+                    field data acquisition and advanced computational modeling.
+                </p>
+
+                <h3>Project Overview & Equipment</h3>
+                <p>
+                    The primary goal of this project was to generate a high-fidelity 3D model and extract exact
+                    architectural measurements of the temple to facilitate finite element analysis.
+                </p>
+                <ul>
+                    <li><strong>Hardware:</strong> DJI Mavic Air 2 Drone</li>
+                    <li><strong>Software:</strong> Agisoft Metashape Pro (Version 1.5.1)</li>
+                    <li><strong>Target Application:</strong> Structural analysis using Abaqus</li>
+                    <li><strong>Key Deliverables:</strong> 3D Mesh, High-resolution Digital Elevation Model (DEM), and
+                        Orthomosaic.</li>
+                </ul>
+
+                <img src="../assets/images/baghbhairab_equipment.jpeg"
+                    alt="Drone and Equipment setup at BaghBhairab Temple">
+
+                <h3>Methodology: From Flight to 3D Model</h3>
+                <p>
+                    The photogrammetry workflow required careful planning, both in the physical flight execution and the
+                    digital processing environment, to ensure structural-grade accuracy.
+                </p>
+
+                <h4>1. Data Acquisition (The Flight)</h4>
+                <p>
+                    To capture the intricate details of the temple's multi-tiered architecture, I piloted the DJI Mavic
+                    Air 2 to capture a comprehensive dataset. The flight plan was designed to capture both
+                    <strong>Nadir</strong> (straight down) and <strong>Oblique</strong> (angled) images. Shooting in RAW
+                    format was critical here, as it maximized the dynamic range and preserved the fine textural details
+                    of the masonry and woodwork necessary for the software to identify tie points.
+                </p>
+
+                <img src="../assets/images/baghbhairab_flight.jpeg" alt="Drone flight mapping the BaghBhairab Temple">
+
+                <h4>2. Image Processing in Agisoft Metashape</h4>
+                <p>
+                    Once the RAW images were collected, the processing phase began in Agisoft Metashape Pro.
+                </p>
+                <ul>
+                    <li><strong>Image Alignment & Camera Optimization:</strong> The first step involved aligning the
+                        overlapping images to generate a sparse point cloud. Metashape's camera optimization algorithms
+                        were utilized to refine the internal and external camera orientation parameters, correcting for
+                        lens distortion.</li>
+                    <li><strong>Precision Scaling:</strong> Because this model was intended for structural analysis,
+                        arbitrary scale was unacceptable. To anchor the model in real-world dimensions without relying
+                        solely on standard Ground Control Points (GCPs), I utilized 3m and 2m surveying staffs placed
+                        strategically around the site. By identifying these known lengths within the Metashape
+                        environment, I was able to scale the entire project, achieving a remarkable final scale error of
+                        just <strong>2.1 mm</strong>.</li>
+                    <li><strong>Dense Cloud & Mesh Generation:</strong> With the space perfectly calibrated, the
+                        software computed the depth information for every pixel, resulting in a dense point cloud. This
+                        cloud was then meshed to create a solid 3D geometric surface of the temple.</li>
+                    <li><strong>Generating Orthomosaics and DEMs:</strong> Finally, the model was used to project
+                        high-resolution Orthomosaics (distortion-free aerial maps) and DEMs, providing precise top-down
+                        topographical and dimensional data.</li>
+                </ul>
+
+                <img src="../assets/images/baghbhairab_1.jpg" alt="3D Mesh generation in Agisoft Metashape">
+
+                <h3>Challenges Conquered</h3>
+                <ul>
+                    <li><strong>Preparing for Abaqus (Mesh Decimation):</strong> One of the most significant challenges
+                        was the sheer density of the raw 3D mesh. High-resolution photogrammetry produces millions of
+                        polygons, which is computationally overwhelming for finite element analysis software like
+                        Abaqus. I had to strategically perform <strong>mesh decimation</strong>—reducing the polygon
+                        count while rigorously preserving the crucial geometric boundaries and structural corners of the
+                        temple.</li>
+                    <li><strong>Achieving Sub-Centimeter Accuracy:</strong> Hitting a 2.1 mm scale error required
+                        meticulous placement and identification of the surveying staffs within the images. It tested my
+                        patience and precision during the marker placement phase in Metashape.</li>
+                </ul>
+
+                <h3>Conclusion</h3>
+                <p>
+                    This project successfully transformed raw aerial photographs into a structurally accurate,
+                    millimeter-precise 3D model of the BaghBhairab Temple. By integrating drone piloting, advanced
+                    photogrammetry in Metashape, and preparing the resulting data for Abaqus, it highlights the powerful
+                    role that reality-capture technology plays in modern civil engineering and historic preservation.
+                </p>
+
+                <h2>Looking Ahead</h2>
+                <p>
+                    As the civil engineering sector in Nepal continues to modernize, the integration of drones will only
+                    deepen. We are already seeing the integration of LiDAR scanners on commercial drones, which can
+                    penetrate dense jungle canopies to reveal the bare earth beneath—a game changer for the Terai and
+                    mid-hill regions.
+                </p>
+                <p>
+                    The future of surveying in Nepal is undeniably airborne. For engineering students and professionals
+                    alike, adapting to these digital methodologies is no longer optional; it is the baseline for
+                    building the infrastructure of tomorrow.
+                </p>
+            </div>
+
+            <!-- Blog Footer -->
+            <footer class="mt-12 pt-8 border-t border-white/10 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#CivilEngineering</span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#UAV</span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#Nepal</span>
+                </div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="text-sm text-gray-500 hover:text-white transition-colors flex items-center gap-1">
+                    Top <i class="ph ph-arrow-up"></i>
+                </button>
+            </footer>
+        </article>
+    </main>
+
+</body>
+
+</html>

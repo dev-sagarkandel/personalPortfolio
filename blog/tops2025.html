@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leading the 'Acme Coaster' to Victory at TOPS 2025.">
+    <meta property="og:title" content="Revolutionizing Adventure Tourism | Sagar Kandel">
+    <meta property="og:description" content="Leading the 'Acme Coaster' to Victory at TOPS 2025.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kandelsagar.com/tops2025.html">
+    <title>Revolutionizing Adventure Tourism | Sagar Kandel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        surface: '#111111',
+                        surfaceHover: '#1a1a1a',
+                        border: '#222222',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            /* Subtle background noise/stars effect */
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            background-size: 100% 100%;
+            background-attachment: fixed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Navbar pill */
+        .nav-pill {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .genius-card {
+            background: linear-gradient(180deg, rgba(24, 24, 27, 0.8) 0%, rgba(14, 14, 16, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Markdown styling for the blog content */
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            color: #9ca3af;
+            /* text-gray-400 */
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .blog-content h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            /* text-gray-100 */
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            /* text-gray-100 */
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-content a {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+
+        .blog-content img {
+            border-radius: 12px;
+            margin: 2rem 0;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="antialiased w-full relative flex flex-col items-center pt-6 min-h-screen">
+
+    <!-- Icon-only Top Navbar linking back to main site with hashes -->
+    <nav
+        class="nav-pill rounded-full px-4 sm:px-6 py-3 flex items-center gap-4 sm:gap-6 md:gap-8 shadow-lg z-50 fixed top-6">
+        <a href="../index.html#home" class="group transition-colors">
+            <i class="ph ph-house text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <div class="w-px h-5 bg-gray-800"></div>
+        <a href="../index.html#about" class="group transition-colors">
+            <i class="ph ph-user text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <a href="../index.html#projects" class="group transition-colors">
+            <i class="ph ph-briefcase text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <a href="../index.html#blog" class="group transition-colors">
+            <!-- Highlight article icon as active -->
+            <i class="ph ph-article text-xl text-white"></i>
+        </a>
+        <a href="../index.html#resources" class="group transition-colors">
+            <i class="ph ph-folder text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-3xl overflow-y-auto pt-24 pb-20 px-6">
+
+        <a href="../index.html#blog"
+            class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors mb-10">
+            <i class="ph ph-arrow-left"></i> Back to Blog
+        </a>
+
+        <article class="genius-card p-8 md:p-12">
+            <!-- Blog Header -->
+            <header class="mb-10 pb-10 border-b border-white/10">
+                <span
+                    class="inline-block px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-xs mb-4">Award
+                    Winner</span>
+                <h1 class="text-3xl md:text-5xl font-semibold mb-6 leading-tight text-white">Revolutionizing Adventure
+                    Tourism: Leading the "Acme Coaster" to Victory at TOPS 2025</h1>
+
+                <div class="flex items-center gap-4 mt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center border border-gray-700">
+                        <i class="ph ph-user text-gray-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-200">Sagar Kandel</p>
+                        <p class="text-xs text-gray-500">July 2025 • 4 min read</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Blog Content -->
+            <div class="blog-content">
+                <p>
+                    The landscape of Nepalese tourism is shifting, and the demand for innovative, sustainable, and
+                    high-adrenaline experiences has never been higher. In July 2025, I had the privilege of leading a
+                    dedicated team of engineering students to participate in the <strong>Tourism Project Showcase |
+                        Koshi – 2025 (TOPS)</strong>. Our project, "Acme Coaster," not only captured the theme of
+                    adventure tourism but secured the top spot and a grand prize of Nrs. 100,000.
+                </p>
+
+                <img src="../assets/images/winingTeam.jpg" alt="TOPS 2025 Acme Coaster Team">
+
+                <h3>The Concept: Engineering Adventure</h3>
+                <p>
+                    The core vision was to introduce a <strong>Mountain/Alpine Coaster</strong> to Nepal—a concept
+                    common in the Alps but entirely new to our local terrain. My goal was to prove that we could develop
+                    a world-class adventure attraction using local resources, minimizing the reliance on expensive
+                    imports while maximizing structural integrity and safety.
+                </p>
+
+                <p>
+                    We aimed to provide a "noble taste" in adventure tourism, offering something more structured and
+                    accessible than traditional trekking, yet more thrilling than standard sightseeing. By focusing on
+                    Koshi Province, we saw an opportunity to create a landmark destination that could boost the
+                    provincial economy and serve as a blueprint for the entire nation.
+                </p>
+
+                <img src="../assets/images/dhojeTop.JPG" alt="Pre-feasibility and Field Exploration">
+
+                <h3>From Pre-feasibility to Technical Execution</h3>
+                <p>
+                    Transitioning from a concept to a winning project required rigorous technical groundwork. As the
+                    team lead, I oversaw several critical phases of development:
+                </p>
+
+                <ul>
+                    <li><strong>Field Exploration & Mapping:</strong> We traveled to Dhoje Dada at Dadabazaar (14 km
+                        east of Bhedetar) to assess the site’s potential. To ensure a professional pre-feasibility
+                        study, we utilized drone technology to map the topography, providing the high-resolution data
+                        necessary for track alignment and safety planning.</li>
+                    <li><strong>Physical Modeling:</strong> Transforming digital data into a tangible representation was
+                        one of our greatest challenges. I coordinated the team through an intensive period of
+                        problem-solving—sourcing materials locally, navigating mechanical hurdles, and ensuring every
+                        component of our physical model functioned as intended.</li>
+                    <li><strong>Financial Viability:</strong> Innovation is only as good as its execution. I led the
+                        cost estimation and basic financial analysis, ensuring the project wasn't just an engineering
+                        marvel but a viable business investment for the province.</li>
+                </ul>
+
+                <h3>Leadership and Victory</h3>
+                <p>
+                    Managing a high-stakes project while meeting strict deadlines taught me the importance of
+                    resourcefulness and clear communication. Our efforts culminated in a presentation before a
+                    distinguished panel of judges who evaluated the project's technical merit, local impact, and
+                    feasibility.
+                </p>
+                <p>
+                    Standing on the podium as winners was more than just a personal achievement; it was a validation of
+                    our belief that civil engineering can be the primary driver of tourism innovation in Nepal.
+                </p>
+
+                <img src="../assets/images/topsCeremoney.jpg" alt="Winning TOPS 2025">
+
+                <h3>Looking Forward</h3>
+                <p>
+                    Winning TOPS 2025 has been a cornerstone of my academic and professional journey at Acme Engineering
+                    College. It reinforced my passion for structural engineering and project management, proving that
+                    with the right team and a data-driven approach, we can redefine what is possible for Nepal's tourism
+                    industry.
+                </p>
+
+                <hr class="my-8 border-white/10">
+
+                <p class="text-sm italic text-gray-500">
+                    For more information on the competition and other innovative projects, visit the <a
+                        href="https://www.facebook.com/tourismprojectshowcase" target="_blank">Official Tourism Project
+                        Showcase Page</a>.
+                </p>
+            </div>
+
+            <!-- Blog Footer -->
+            <footer class="mt-12 pt-8 border-t border-white/10 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#AdventureTourism</span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#CivilEngineering</span>
+                </div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="text-sm text-gray-500 hover:text-white transition-colors flex items-center gap-1">
+                    Top <i class="ph ph-arrow-up"></i>
+                </button>
+            </footer>
+        </article>
+    </main>
+
+</body>
+
+</html>

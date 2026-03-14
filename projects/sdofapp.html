@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SDOF Learning Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #71717a; }
+        .nav-pill { background: rgba(17, 17, 17, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        html:not(.dark) .nav-pill { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 0, 0, 0.1); }
+        .chart-box canvas { width: 100% !important; height: 100% !important; }
+        
+        /* input number hiding spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+    </style>
+</head>
+
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 h-screen flex flex-col font-sans overflow-hidden transition-colors duration-300 antialiased">
+
+    <!-- Global Nav & App Toolbar (Floating Style) -->
+    <header class="h-20 shrink-0 relative z-50 pointer-events-none">
+        <div class="absolute inset-0 flex items-center justify-center px-4 sm:px-6 top-4">
+            
+            <!-- Global Nav (Original Pills) -->
+            <nav class="pointer-events-auto nav-pill rounded-full px-5 py-3 flex items-center gap-5 sm:gap-6 shadow-lg">
+                <a href="../index.html#home" class="group transition-colors"><i class="ph ph-house text-xl text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white"></i></a>
+                <div class="w-px h-5 bg-zinc-300 dark:bg-zinc-700"></div>
+                <a href="../index.html#about" class="group transition-colors"><i class="ph ph-user text-xl text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white"></i></a>
+                <a href="../index.html#projects" class="group transition-colors"><i class="ph ph-briefcase text-xl text-purple-600 dark:text-purple-400"></i></a>
+                <a href="../index.html#blog" class="group transition-colors"><i class="ph ph-article text-xl text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white"></i></a>
+                <a href="../index.html#resources" class="group transition-colors"><i class="ph ph-folder text-xl text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white"></i></a>
+            </nav>
+
+            <!-- Right Toolbar -->
+            <div class="absolute right-4 sm:right-6 pointer-events-auto flex items-center gap-2">
+                <div class="flex items-center nav-pill rounded-lg p-1 shadow-lg">
+                    <button id="unitsToggle" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white/50 dark:bg-white/10 shadow-sm text-zinc-800 dark:text-zinc-200 transition-colors flex items-center gap-1.5 hover:text-purple-600 dark:hover:text-purple-400">
+                        <i class="ph ph-scales text-sm"></i> <span id="unitLbl">SI</span>
+                    </button>
+                    <button id="exportPNG" class="px-3 py-1.5 rounded-md text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-1.5">
+                        <i class="ph ph-image text-sm"></i> Export
+                    </button>
+                </div>
+                <button id="themeToggle" class="w-10 h-10 flex items-center justify-center rounded-full nav-pill text-zinc-700 dark:text-zinc-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors shadow-lg">
+                    <i class="ph ph-moon dark:hidden text-lg"></i>
+                    <i class="ph ph-sun hidden dark:block text-lg"></i>
+                </button>
+            </div>
+            
+        </div>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden min-h-0 bg-zinc-100/50 dark:bg-zinc-950">
+        <!-- Sidebar Controls -->
+        <aside class="w-80 flex-shrink-0 flex flex-col gap-3 overflow-y-auto p-4 bg-white dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 shadow-[2px_0_8px_rgba(0,0,0,0.02)] z-10 custom-scrollbar">
+            
+            <!-- Play Controls -->
+            <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 shadow-inner flex flex-col gap-3">
+                <div class="flex gap-2">
+                    <button id="playPause" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white py-2 rounded-lg font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-purple-500/20">
+                        <i class="ph ph-play text-lg"></i> Play
+                    </button>
+                    <button id="reset" class="px-3 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 py-2 rounded-lg font-semibold text-sm transition-colors flex items-center justify-center shadow-sm" title="Reset Simulation">
+                        <i class="ph ph-arrow-counter-clockwise text-lg"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                    <span id="scrubVal" class="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 w-12 text-right">0.00s</span>
+                    <input type="range" id="scrub" class="flex-1 accent-purple-500 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0" max="0" step="0.02" value="0" disabled>
+                </div>
+            </div>
+
+            <!-- Parameters -->
+            <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 shadow-sm flex flex-col gap-3">
+                <div class="flex justify-between items-center mb-1">
+                    <label class="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase">Loading Mode</label>
+                    <select id="mode" class="bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-200 rounded-md px-2 py-1 outline-none focus:ring-1 focus:ring-purple-500 shadow-sm cursor-pointer border">
+                        <option value="free">Free Vibrations</option>
+                        <option value="forced" selected>Harmonic Forced</option>
+                        <option value="impulse">Impulse (Kick)</option>
+                        <option value="step">Step Loading</option>
+                    </select>
+                </div>
+
+                <hr class="border-zinc-200 dark:border-zinc-800">
+
+                <!-- System Properties -->
+                <div class="flex flex-col gap-3">
+                    <!-- Mass -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Mass (<span class="u-m text-zinc-500">kg</span>)</label>
+                            <input type="number" id="mIn" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="1.0" step="0.1">
+                        </div>
+                        <input type="range" id="m" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0.5" max="10" step="0.1" value="1">
+                    </div>
+                    <!-- Stiffness -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Stiffness (<span class="u-k text-zinc-500">N/m</span>)</label>
+                            <input type="number" id="kIn" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="150" step="1">
+                        </div>
+                        <input type="range" id="k" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="10" max="1000" step="1" value="150">
+                    </div>
+                    <!-- Damping -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Damping ratio ζ</label>
+                            <input type="number" id="zetaIn" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="0.10" step="0.01">
+                        </div>
+                        <input type="range" id="zeta" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0" max="2" step="0.01" value="0.10">
+                    </div>
+                </div>
+
+                <hr class="border-zinc-200 dark:border-zinc-800">
+
+                <!-- ICs -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase mb-1">Initial Conditions</label>
+                    <div class="flex items-center gap-2">
+                        <label class="flex-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">Displacement <span class="u-x text-zinc-400 text-[10px] ml-1">m</span></label>
+                        <input type="number" id="x0In" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="0.20" step="0.01">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="flex-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">Velocity <span class="u-v text-zinc-400 text-[10px] ml-1">m/s</span></label>
+                        <input type="number" id="v00In" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="0.00" step="0.01">
+                    </div>
+                    <button id="applyIC" class="w-full mt-2 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 py-1.5 rounded-lg font-semibold text-xs transition-colors flex items-center justify-center gap-1 shadow-sm">
+                        <i class="ph ph-target text-sm"></i> Apply ICs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conditional Boxes -->
+            <!-- Forced Box -->
+            <div id="forcedBox" class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 shadow-sm flex flex-col gap-3">
+                <label class="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase">Harmonic Forcing</label>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Amplitude (<span class="u-F text-zinc-500">N</span>)</label>
+                        <input type="number" id="F0In" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="5.0" step="0.5">
+                    </div>
+                    <input type="range" id="F0" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0" max="100" step="0.5" value="5">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Freq ωf (<span class="text-zinc-500">rad/s</span>)</label>
+                        <input type="number" id="wfIn" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="6.0" step="0.1">
+                    </div>
+                    <input type="range" id="wf" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0" max="40" step="0.1" value="6">
+                </div>
+            </div>
+
+            <!-- Step Box -->
+            <div id="stepBox" class="hidden bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 shadow-sm flex flex-col gap-3">
+                <label class="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase">Step Loading</label>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Force (<span class="u-F text-zinc-500">N</span>)</label>
+                        <input type="number" id="FstepIn" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="10.0" step="1">
+                    </div>
+                    <input type="range" id="Fstep" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0" max="200" step="1" value="10">
+                </div>
+            </div>
+
+            <!-- Impulse Box -->
+            <div id="impulseBox" class="hidden bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 shadow-sm flex flex-col gap-3">
+                <label class="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase">Impulse Kick</label>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Kick Vel (<span class="u-v text-zinc-500">m/s</span>)</label>
+                        <input type="number" id="v0impIn" class="w-16 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-right text-xs font-mono outline-none focus:border-purple-500 shadow-sm" value="1.0" step="0.1">
+                    </div>
+                    <input type="range" id="v0imp" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0" max="5" step="0.1" value="1">
+                </div>
+                <button id="kick" class="w-full mt-1 bg-purple-100 hover:bg-purple-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-purple-700 dark:text-purple-400 py-1.5 rounded-lg font-semibold text-xs transition-colors flex items-center justify-center gap-1 shadow-sm border border-purple-200 dark:border-zinc-700">
+                    <i class="ph ph-lightning text-sm"></i> Apply Kick
+                </button>
+            </div>
+
+            <!-- Render Settings & Live Stats -->
+            <div class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl p-3 shadow-sm flex flex-col gap-3 mt-auto flex-shrink-0">
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">Sim speed (×)</label>
+                        <input type="number" id="speedIn" class="w-14 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0 text-right text-[11px] font-mono outline-none focus:border-purple-500" value="1.00" step="0.25">
+                    </div>
+                    <input type="range" id="speed" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="0.25" max="4" step="0.25" value="1">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">Chart Limit (s)</label>
+                        <input type="number" id="timeWinIn" class="w-14 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0 text-right text-[11px] font-mono outline-none focus:border-purple-500" value="20" step="1" min="1">
+                    </div>
+                    <input type="range" id="timeWin" class="w-full h-1 accent-purple-500 bg-zinc-300 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer" min="1" max="60" step="1" value="20">
+                </div>
+                
+                <hr class="border-zinc-300 dark:border-zinc-800">
+                
+                <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10px] font-mono text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-950 p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 shadow-inner" id="statsGrid">
+                     <!-- Populated by JS -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace: Animation & Charts -->
+        <section class="flex-1 flex flex-col p-3 lg:p-4 gap-3 lg:gap-4 overflow-hidden min-w-0">
+            <!-- Top Half: Animation + Kinematic Charts -->
+            <div class="flex-1 flex flex-col lg:flex-row gap-3 lg:gap-4 min-h-0">
+                <!-- Structure Animation Canvas -->
+                <div class="w-full lg:w-5/12 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-sm relative flex flex-col min-h-[220px]">
+                    <div class="flex items-center gap-2 absolute top-3 left-4 z-10">
+                        <i class="ph ph-bounding-box text-purple-600 dark:text-purple-400 text-lg"></i>
+                        <h3 class="text-xs font-bold text-zinc-600 dark:text-zinc-300 tracking-wide uppercase">System Render</h3>
+                    </div>
+                    <div class="flex-1 w-full mt-8 p-4"><canvas id="animationCanvas" class="w-full h-full"></canvas></div>
+                </div>
+
+                <!-- Kinematic Charts (Stacked flex) -->
+                <div class="flex-1 flex flex-col gap-3 lg:gap-4 min-h-0">
+                    <!-- Displacement -->
+                    <div class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2 pl-3 shadow-sm relative flex flex-col min-h-0 group">
+                        <h3 class="absolute top-2 left-3 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase z-10">Displacement (<span class="u-x lowercase">m</span>)</h3>
+                        <div class="flex-1 w-full mt-4 chart-box relative"><canvas id="dispChart"></canvas></div>
+                    </div>
+                    <!-- Velocity -->
+                    <div class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2 pl-3 shadow-sm relative flex flex-col min-h-0 group">
+                        <h3 class="absolute top-2 left-3 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase z-10">Velocity (<span class="u-v lowercase">m/s</span>)</h3>
+                        <div class="flex-1 w-full mt-4 chart-box relative"><canvas id="velChart"></canvas></div>
+                    </div>
+                    <!-- Acceleration -->
+                    <div class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2 pl-3 shadow-sm relative flex flex-col min-h-0 group">
+                        <h3 class="absolute top-2 left-3 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase z-10">Acceleration (<span class="u-a lowercase">m/s²</span>)</h3>
+                        <div class="flex-1 w-full mt-4 chart-box relative"><canvas id="accChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Half: Energy Distribution Chart -->
+            <div class="h-44 lg:h-48 shrink-0 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2 pl-3 shadow-sm relative flex flex-col">
+                <h3 class="absolute top-2 left-3 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase z-10">Energy Distribution (Joules)</h3>
+                
+                <div class="absolute top-2 right-4 flex gap-4 text-[10px] items-center z-10 font-semibold text-zinc-500">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0ea5e9]"></span>Kinetic</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Potential</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 flex items-center justify-center border-t-2 border-[#10b981]"></span>Total</span>
+                </div>
+                
+                <div class="flex-1 w-full mt-4 chart-box relative"><canvas id="energyChart"></canvas></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const roundInt = v => Math.round(v);
+        const fmt = (v, d = 3) => Number(v).toFixed(d);
+
+        let isImperial = false;
+        const conv = {
+            m: () => isImperial ? 2.20462 : 1, // kg -> lb (display)
+            k: () => isImperial ? 5.71014 : 1, // N/m -> lb/in
+            x: () => isImperial ? 39.3701 : 1, // m -> in
+            v: () => isImperial ? 39.3701 : 1, // m/s -> in/s
+            a: () => isImperial ? 39.3701 : 1, // m/s2 -> in/s2
+            F: () => isImperial ? 0.224809 : 1 // N -> lbf
+        };
+
+        // Theme initialization
+        const getPreferredTheme = () => localStorage.getItem('sdof-theme') || 'dark';
+        const applyTheme = (theme) => {
+            if(theme === 'dark') document.documentElement.classList.add('dark');
+            else document.documentElement.classList.remove('dark');
+            localStorage.setItem('sdof-theme', theme);
+        };
+        applyTheme(getPreferredTheme());
+
+        // Chart.js Plugin for strict O(1) smooth scrubbing vertical line
+        const verticalLinePlugin = {
+            id: 'verticalLine',
+            beforeDraw: chart => {
+                const xVal = chart.options.plugins.verticalLine?.x;
+                if (xVal !== undefined && xVal !== null) {
+                    const xAxis = chart.scales.x;
+                    const yAxis = chart.scales.y;
+                    if(xVal >= xAxis.min && xVal <= xAxis.max) {
+                        const xPixel = xAxis.getPixelForValue(xVal);
+                        const ctx = chart.ctx;
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(xPixel, yAxis.top);
+                        ctx.lineTo(xPixel, yAxis.bottom);
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeStyle = document.documentElement.classList.contains('dark') ? '#a855f7' : '#9333ea'; 
+                        ctx.setLineDash([4, 4]);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
+        };
+        Chart.register(verticalLinePlugin);
+
+        /* ---------- Charts Setup ---------- */
+        const getCommonOptions = () => ({
+            responsive: true, maintainAspectRatio: false, animation: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { display: false }, tooltip: { enabled: false } },
+            layout: { padding: { left: -5, right: 0, top: 5, bottom: -5 } },
+            scales: {
+                x: { type: 'linear', ticks: { callback: v => String(roundInt(v)), precision: 0, font: {size: 10} }, grid: { drawBorder: false } },
+                y: { ticks: { font: {size: 10}, maxTicksLimit: 5 }, border: { display: false }, grid: {} }
+            }
+        });
+
+        let dispChart = new Chart($('dispChart'), { type: 'line', data: { datasets: [{ data: [], borderColor: '#a855f7', borderWidth: 1.5, pointRadius: 0, fill: false }] }, options: getCommonOptions() });
+        let velChart = new Chart($('velChart'), { type: 'line', data: { datasets: [{ data: [], borderColor: '#ef4444', borderWidth: 1.5, pointRadius: 0, fill: false }] }, options: getCommonOptions() });
+        let accChart = new Chart($('accChart'), { type: 'line', data: { datasets: [{ data: [], borderColor: '#f43f5e', borderWidth: 1.5, pointRadius: 0, fill: false }] }, options: getCommonOptions() });
+        
+        const energyOptions = getCommonOptions();
+        energyOptions.plugins.tooltip.enabled = true;
+        let energyChart = new Chart($('energyChart'), {
+            type: 'line',
+            data: { datasets: [
+                { label: 'Kinetic', data: [], borderColor: '#0ea5e9', borderWidth: 1.5, pointRadius: 0, fill: false },
+                { label: 'Potential', data: [], borderColor: '#f59e0b', borderWidth: 1.5, pointRadius: 0, fill: false },
+                { label: 'Total', data: [], borderColor: '#10b981', borderWidth: 2, borderDash: [5,5], pointRadius: 0, fill: false }
+            ]},
+            options: energyOptions
+        });
+
+        const charts = [dispChart, velChart, accChart, energyChart];
+
+        function updateChartTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+            const textColor = isDark ? '#71717a' : '#a1a1aa';
+            charts.forEach(ch => {
+                if(!ch) return;
+                ch.options.scales.x.grid.color = gridColor;
+                ch.options.scales.y.grid.color = gridColor;
+                ch.options.scales.x.ticks.color = textColor;
+                ch.options.scales.y.ticks.color = textColor;
+                ch.update('none');
+            });
+        }
+        updateChartTheme();
+
+        $('themeToggle').addEventListener('click', () => {
+            applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+            updateChartTheme();
+        });
+
+        /* ---------- Simulation State ---------- */
+        let params = { m: 1, k: 150, zeta: 0.10, mode: 'forced', F0: 5, wf: 6, Fstep: 10, v0imp: 1, speed: 1, x0: 0.20, v00: 0.00, timeWin: 20 };
+        let t = 0, x = params.x0, v = params.v00;
+        const dtFixed = 0.02;
+        const CHART_UPDATE_MS = 50;
+        let running = false, rafId = null, accumulator = 0, lastRAF = null, lastChartUpdate = 0;
+        
+        let timeData = [], xData = [], vData = [], aData = [], EkData = [], EpData = [], EtData = [];
+
+        function omega_n() { return Math.sqrt(params.k / params.m); }
+        function damping_c() { return 2 * params.m * omega_n() * params.zeta; }
+        function externalForce(tt) {
+            switch (params.mode) {
+                case 'forced': return params.F0 * Math.sin(params.wf * tt);
+                case 'step': return params.Fstep;
+                default: return 0;
+            }
+        }
+
+        function integrateStep(dt) {
+            const c = damping_c();
+            const F = externalForce(t);
+            const a = (F - c * v - params.k * x) / params.m;
+            v += a * dt;
+            x += v * dt;
+            t += dt;
+            const Ek = 0.5 * params.m * v * v;
+            const Ep = 0.5 * params.k * x * x;
+            const Et = Ek + Ep;
+            timeData.push(t); xData.push(x); vData.push(v); aData.push(a); EkData.push(Ek); EpData.push(Ep); EtData.push(Et);
+            if (timeData.length > 6000) {
+                timeData.shift(); xData.shift(); vData.shift(); aData.shift(); EkData.shift(); EpData.shift(); EtData.shift();
+            }
+        }
+
+        /* updateCharts solely relies on moving vertical line and capping limits */
+        function updateCharts(scrubTime = null) {
+            const timeWin = params.timeWin || 20;
+            const xmax = timeData.length ? timeData[timeData.length - 1] : Math.max(10, timeWin);
+            const xmin = Math.max(0, xmax - timeWin);
+            
+            // The scrub cursor / exact time
+            const currentT = scrubTime !== null ? scrubTime : t;
+
+            charts.forEach(ch => {
+                if (!ch) return;
+                ch.options.scales.x.min = xmin;
+                ch.options.scales.x.max = Math.max(xmin + timeWin, xmax);
+                ch.options.plugins.verticalLine = { x: currentT };
+            });
+
+            const cx = conv.x(), cv = conv.v(), ca = conv.a();
+            
+            dispChart.data.labels = timeData;
+            dispChart.data.datasets[0].data = xData.map(val => val * cx);
+            
+            velChart.data.labels = timeData;
+            velChart.data.datasets[0].data = vData.map(val => val * cv);
+            
+            accChart.data.labels = timeData;
+            accChart.data.datasets[0].data = aData.map(val => val * ca);
+            
+            energyChart.data.labels = timeData;
+            energyChart.data.datasets[0].data = EkData;
+            energyChart.data.datasets[1].data = EpData;
+            energyChart.data.datasets[2].data = EtData;
+
+            charts.forEach(ch => ch.update('none'));
+        }
+
+        /* ---------- Canvas Animation ---------- */
+        const aCtx = $('animationCanvas').getContext('2d');
+        function drawSystem(x_disp) {
+            const W = aCtx.canvas.width = aCtx.canvas.clientWidth;
+            const H = aCtx.canvas.height = aCtx.canvas.clientHeight;
+            aCtx.clearRect(0, 0, W, H);
+            
+            const isDark = document.documentElement.classList.contains('dark');
+            const baseY = H / 2;
+            const wallColor = isDark ? '#3f3f46' : '#d4d4d8';
+            const springColor = isDark ? '#a855f7' : '#9333ea';
+            const damperColor = isDark ? '#71717a' : '#a1a1aa';
+            const boxColor = isDark ? '#f59e0b' : '#fbbf24';
+            const groundColor = isDark ? '#27272a' : '#e4e4e7';
+            
+            // Wall
+            aCtx.fillStyle = wallColor;
+            aCtx.fillRect(10, baseY - 50, 16, 100);
+            
+            const scale = W > 800 ? 150 : 100; // responsive scaling
+            const boxX = (W / 2 - 35) + (x_disp || 0) * scale;
+            
+            // Spring
+            aCtx.strokeStyle = springColor;
+            aCtx.lineWidth = 3;
+            aCtx.beginPath();
+            let coils = 8, sx = 26, seg = (boxX - sx) / coils;
+            aCtx.moveTo(sx, baseY - 15);
+            for (let i = 0; i < coils; i++) {
+                aCtx.lineTo(sx + seg * (i + 0.5), baseY - 15 + (i % 2 ? -15 : 15));
+                aCtx.lineTo(sx + seg * (i + 1), baseY - 15);
+            }
+            aCtx.stroke();
+            
+            // Damper
+            aCtx.strokeStyle = damperColor; 
+            aCtx.lineWidth = 4;
+            aCtx.beginPath(); 
+            aCtx.moveTo(26, baseY + 20); 
+            aCtx.lineTo(boxX, baseY + 20); 
+            aCtx.stroke();
+            
+            // Box
+            aCtx.fillStyle = boxColor; 
+            aCtx.shadowColor = 'rgba(0,0,0,0.2)';
+            aCtx.shadowBlur = 10;
+            aCtx.shadowOffsetY = 4;
+            aCtx.fillRect(boxX, baseY - 35, 70, 70);
+            aCtx.shadowColor = 'transparent';
+            
+            // Ground
+            aCtx.strokeStyle = groundColor; 
+            aCtx.lineWidth = 2;
+            aCtx.beginPath(); 
+            aCtx.moveTo(0, baseY + 50); 
+            aCtx.lineTo(W, baseY + 50); 
+            aCtx.stroke();
+        }
+
+        /* ---------- UI Linking ---------- */
+        function getStatForT(targetT) {
+            if (!timeData.length) return null;
+            let idx = timeData.findIndex(T => T >= targetT);
+            if (idx < 0) idx = timeData.length - 1;
+            return { t: timeData[idx], x: xData[idx], v: vData[idx], a: aData[idx], Ek: EkData[idx], Ep: EpData[idx], Et: EtData[idx], i: idx };
+        }
+        function updateStatsRealtime(customT = null) {
+            const s = getStatForT(customT !== null ? customT : (timeData.length ? timeData[timeData.length - 1] : t));
+            
+            const renderGrid = (t, x, v, a, ek, ep, et) => `
+                <div class="flex justify-between"><span>Time</span> <span class="text-zinc-900 dark:text-zinc-100">${fmt(t,2)}s</span></div>
+                <div class="flex justify-between"><span>Disp</span> <span class="text-zinc-900 dark:text-zinc-100">${fmt(x,3)}</span></div>
+                <div class="flex justify-between"><span>Vel</span> <span class="text-zinc-900 dark:text-zinc-100">${fmt(v,3)}</span></div>
+                <div class="flex justify-between"><span>Acc</span> <span class="text-zinc-900 dark:text-zinc-100">${fmt(a,3)}</span></div>
+                <div class="flex justify-between col-span-2 pt-1 mt-1 border-t border-zinc-200 dark:border-zinc-800">
+                    <span class="flex gap-2"><span>Ek:${fmt(ek,1)}</span> <span>Ep:${fmt(ep,1)}</span></span>
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">Et:${fmt(et,2)}</span>
+                </div>
+            `;
+            
+            if(!s) {
+                // fallbacks for completely empty sim state
+                $('statsGrid').innerHTML = renderGrid(t, x*conv.x(), v*conv.v(), 0, 0, 0, 0);
+                return;
+            }
+            $('statsGrid').innerHTML = renderGrid(s.t, s.x*conv.x(), s.v*conv.v(), s.a*conv.a(), s.Ek, s.Ep, s.Et);
+            if(customT !== null) drawSystem(s.x);
+        }
+
+        function reflectUI() {
+            ['m', 'k', 'zeta', 'F0', 'wf', 'Fstep', 'v0imp', 'speed', 'x0', 'v00', 'timeWin'].forEach(id => {
+                if ($(id)) $(id).value = params[id] !== undefined ? params[id] : 0;
+            });
+            $('mIn').value = fmt(params.m * conv.m(), 2);
+            $('kIn').value = fmt(params.k * conv.k(), 2);
+            $('zetaIn').value = fmt(params.zeta, 2);
+            $('F0In').value = fmt(params.F0 * conv.F(), 2);
+            $('wfIn').value = fmt(params.wf, 2);
+            $('FstepIn').value = fmt(params.Fstep * conv.F(), 2);
+            $('v0impIn').value = fmt(params.v0imp * conv.v(), 2);
+            $('speedIn').value = fmt(params.speed, 2);
+            $('timeWinIn').value = fmt(params.timeWin, 0);
+            $('x0In').value = fmt(params.x0 * conv.x(), 2);
+            $('v00In').value = fmt(params.v00 * conv.v(), 2);
+
+            $('forcedBox').style.display = (params.mode === 'forced') ? 'flex' : 'none';
+            $('impulseBox').style.display = (params.mode === 'impulse') ? 'flex' : 'none';
+            $('stepBox').style.display = (params.mode === 'step') ? 'flex' : 'none';
+
+            updateStatsRealtime();
+        }
+
+        // Setup DOM Listeners
+        ['m', 'k', 'zeta', 'F0', 'wf', 'Fstep', 'v0imp', 'speed', 'x0', 'v00', 'timeWin'].forEach(id => {
+            const el = $(id);
+            if (el) el.addEventListener('input', e => {
+                params[id] = parseFloat(e.target.value);
+                reflectUI();
+                if (id === 'timeWin') updateCharts(running ? null : parseFloat($('scrub').value));
+            });
+            const numIn = $(id + 'In');
+            if (numIn) numIn.addEventListener('change', e => {
+                let val = parseFloat(e.target.value);
+                if (id === 'm') val /= conv.m();
+                if (id === 'k') val /= conv.k();
+                if (id === 'F0' || id === 'Fstep') val /= conv.F();
+                if (id === 'v0imp' || id === 'v00') val /= conv.v();
+                if (id === 'x0') val /= conv.x();
+                params[id] = val;
+                reflectUI();
+                if (id === 'timeWin') updateCharts(running ? null : parseFloat($('scrub').value));
+            });
+        });
+
+        $('mode').addEventListener('change', e => { params.mode = e.target.value; reflectUI(); });
+        $('kick').addEventListener('click', () => { v += params.v0imp; });
+        $('applyIC').addEventListener('click', () => { x = params.x0; v = params.v00; drawSystem(x); });
+
+        $('unitsToggle').addEventListener('click', () => {
+            isImperial = !isImperial;
+            $('unitLbl').textContent = isImperial ? 'Imperial' : 'SI';
+            document.querySelectorAll('.u-m').forEach(e => e.textContent = isImperial ? 'lb' : 'kg');
+            document.querySelectorAll('.u-k').forEach(e => e.textContent = isImperial ? 'lb/in' : 'N/m');
+            document.querySelectorAll('.u-x').forEach(e => e.textContent = isImperial ? 'in' : 'm');
+            document.querySelectorAll('.u-v').forEach(e => e.textContent = isImperial ? 'in/s' : 'm/s');
+            document.querySelectorAll('.u-a').forEach(e => e.textContent = isImperial ? 'in/s²' : 'm/s²');
+            document.querySelectorAll('.u-F').forEach(e => e.textContent = isImperial ? 'lbf' : 'N');
+            updateCharts(running ? null : parseFloat($('scrub').value));
+            reflectUI();
+        });
+
+        /* ---------- Main Loop Engine ---------- */
+        function startSim() {
+            if (running) return;
+            running = true;
+            $('playPause').innerHTML = '<i class="ph ph-pause text-lg"></i> Pause';
+            $('playPause').classList.replace('bg-purple-600', 'bg-zinc-700');
+            $('playPause').classList.replace('hover:bg-purple-500', 'hover:bg-zinc-600');
+            $('scrub').disabled = true;
+            accumulator = 0;
+            lastRAF = performance.now();
+            integrateStep(dtFixed); // immediate first frame
+            drawSystem(x); 
+            rafId = requestAnimationFrame(runLoop);
+        }
+        function pauseSim() {
+            running = false;
+            $('playPause').innerHTML = '<i class="ph ph-play text-lg"></i> Play';
+            $('playPause').classList.replace('bg-zinc-700', 'bg-purple-600');
+            $('playPause').classList.replace('hover:bg-zinc-600', 'hover:bg-purple-500');
+            $('scrub').disabled = false;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        }
+        function runLoop(now) {
+            if (!running) { rafId = null; return; }
+            const elapsedMs = Math.min(200, now - (lastRAF || now));
+            lastRAF = now;
+            accumulator += (elapsedMs / 1000) * params.speed;
+            
+            while (accumulator >= dtFixed) {
+                integrateStep(dtFixed);
+                accumulator -= dtFixed;
+            }
+            
+            if (now - lastChartUpdate >= CHART_UPDATE_MS) {
+                updateCharts(null); // passing null defaults to active 't'
+                lastChartUpdate = now;
+            }
+            
+            if (timeData.length) {
+                $('scrub').max = timeData[timeData.length - 1];
+                $('scrub').value = $('scrub').max;
+                $('scrubVal').textContent = `${fmt($('scrub').value, 2)}s`;
+            } else {
+                $('scrubVal').textContent = `${fmt(t, 2)}s`;
+            }
+            
+            drawSystem(x);
+            updateStatsRealtime();
+            rafId = requestAnimationFrame(runLoop);
+        }
+
+        $('playPause').addEventListener('click', () => {
+            if (running) pauseSim(); else startSim();
+        });
+        $('reset').addEventListener('click', () => {
+            pauseSim();
+            t = 0; x = params.x0; v = params.v00;
+            timeData = []; xData = []; vData = []; aData = []; EkData = []; EpData = []; EtData = [];
+            $('scrub').disabled = true; $('scrub').value = 0; $('scrub').max = 0; $('scrubVal').textContent = '0.00s';
+            updateCharts(null); 
+            reflectUI(); 
+            drawSystem(x);
+        });
+
+        // Scrub sliding seamlessly tracks via vertical line in updateCharts
+        $('scrub').addEventListener('input', e => {
+            const st = parseFloat(e.target.value);
+            $('scrubVal').textContent = `${fmt(st, 2)}s`;
+            updateCharts(st);
+            updateStatsRealtime(st); 
+        });
+
+        /* ---------- Custom Full PNG Export ---------- */
+        $('exportPNG').addEventListener('click', async () => {
+            try {
+                const mkImg = (ch) => {
+                    return new Promise((res, rej) => {
+                        const img = new Image();
+                        img.onload = () => res(img);
+                        img.onerror = rej;
+                        img.src = ch.toBase64Image();
+                    });
+                };
+                
+                const [img1, img2, img3, img4] = await Promise.all([mkImg(dispChart), mkImg(velChart), mkImg(accChart), mkImg(energyChart)]);
+                
+                const w = Math.max(img1.width, img2.width, img3.width, img4.width) + 40;
+                const h = img1.height + img2.height + img3.height + img4.height + 200; 
+                const out = document.createElement('canvas');
+                out.width = w; out.height = h;
+                const ctx = out.getContext('2d');
+                
+                const isDark = document.documentElement.classList.contains('dark');
+                ctx.fillStyle = isDark ? '#09090b' : '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                
+                let y = 30;
+                ctx.drawImage(img1, 20, y, img1.width, img1.height); y += img1.height + 10;
+                ctx.drawImage(img2, 20, y, img2.width, img2.height); y += img2.height + 10;
+                ctx.drawImage(img3, 20, y, img3.width, img3.height); y += img3.height + 10;
+                ctx.drawImage(img4, 20, y, img4.width, img4.height); y += img4.height + 30;
+                
+                ctx.fillStyle = isDark ? '#27272a' : '#f4f4f5';
+                ctx.fillRect(20, y, w - 40, 160);
+                
+                ctx.fillStyle = isDark ? '#f4f4f5' : '#18181b';
+                ctx.font = `bold 16px sans-serif`;
+                ctx.textBaseline = 'top';
+                ctx.fillText('SDOF Simulation Snapshot', 40, y + 20);
+                ctx.font = `12px sans-serif`;
+                ctx.fillText(`Captured: ${new Date().toLocaleString()}  |  Time = ${fmt($('scrub').value, 2)}s`, 40, y + 45);
+                
+                const lines = [
+                    `Mode: ${params.mode} (${isImperial ? 'Imperial' : 'SI'})`,
+                    `Mass m = ${fmt(params.m * conv.m(), 3)} ${isImperial ? 'lb' : 'kg'} | Stiffness k = ${fmt(params.k * conv.k(), 3)} ${isImperial ? 'lb/in' : 'N/m'}`,
+                    `Damping ζ = ${fmt(params.zeta, 3)}`,
+                    `Initial x₀ = ${fmt(params.x0 * conv.x(), 3)} ${isImperial ? 'in' : 'm'} | Initial v₀ = ${fmt(params.v00 * conv.v(), 3)} ${isImperial ? 'in/s' : 'm/s'}`,
+                    `Forcing F₀ = ${fmt(params.F0 * conv.F(), 3)} ${isImperial ? 'lbf' : 'N'}, ωf = ${fmt(params.wf, 3)} rad/s`
+                ];
+                
+                for (let i = 0; i < lines.length; i++) {
+                    ctx.fillText(lines[i], 40, y + 70 + i * 16);
+                }
+                
+                out.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `sdof-snapshot-${Date.now()}.png`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }, 'image/png');
+            } catch (err) {
+                console.error('Export PNG error', err);
+                alert('Export failed. Check console.');
+            }
+        });
+
+        /* Init */
+        reflectUI();
+        updateCharts(null);
+        drawSystem(x);
+    </script>
+</body>
+</html>

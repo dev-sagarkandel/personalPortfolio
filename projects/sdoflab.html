@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exploring damping in SDOF systems with an interactive simulator.">
+    <meta property="og:title" content="Seismic Response Simulation | Sagar Kandel">
+    <meta property="og:description" content="Exploring damping in SDOF systems with an interactive simulator.">
+    <meta property="og:type" content="website">
+    <title>Seismic Response Simulation | Sagar Kandel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        surface: '#111111',
+                        surfaceHover: '#1a1a1a',
+                        border: '#222222',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            background-size: 100% 100%;
+            background-attachment: fixed;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .nav-pill {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .genius-card {
+            background: linear-gradient(180deg, rgba(24, 24, 27, 0.8) 0%, rgba(14, 14, 16, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            color: #9ca3af;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .blog-content h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body class="antialiased w-full relative flex flex-col items-center pt-6 min-h-screen">
+
+    <!-- Icon-only Top Navbar linking back to main site with hashes -->
+    <nav
+        class="nav-pill rounded-full px-4 sm:px-6 py-3 flex items-center gap-4 sm:gap-6 md:gap-8 shadow-lg z-50 fixed top-6">
+        <a href="../index.html#home" class="group transition-colors">
+            <i class="ph ph-house text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <div class="w-px h-5 bg-gray-800"></div>
+        <a href="../index.html#about" class="group transition-colors">
+            <i class="ph ph-user text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <a href="../index.html#projects" class="group transition-colors">
+            <i class="ph ph-briefcase text-xl text-white"></i>
+        </a>
+        <a href="../index.html#blog" class="group transition-colors">
+            <i class="ph ph-article text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+        <a href="../index.html#resources" class="group transition-colors">
+            <i class="ph ph-folder text-xl text-gray-500 group-hover:text-white"></i>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-3xl overflow-y-auto pt-24 pb-20 px-6">
+
+        <a href="../index.html#projects"
+            class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors mb-10">
+            <i class="ph ph-arrow-left"></i> Back to Portfolio
+        </a>
+
+        <article class="genius-card p-8 md:p-12">
+            <!-- Header -->
+            <header class="mb-10 pb-10 border-b border-white/10">
+                <span
+                    class="inline-block px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs mb-4">Structural Analysis</span>
+                <h1 class="text-3xl md:text-5xl font-semibold mb-6 leading-tight text-white">Seismic Response Simulation</h1>
+
+                <div class="flex items-center gap-4 mt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center border border-gray-700">
+                        <i class="ph ph-user text-gray-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-200">Sagar Kandel</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="blog-content">
+                <p>
+                    I built this interactive tool to explore how damping works in Single Degree of Freedom (SDOF) systems under seismic and dynamic loading. Understanding dynamic structural response is critical in civil engineering when designing earthquake-resistant structures.
+                </p>
+
+                <p>
+                    The simulator allows you to adjust properties like mass, stiffness, and damping ratios to visualize directly how these parameters influence the amplitude and decay of vibrations over time.
+                </p>
+
+                <!-- Call to action block -->
+                <div class="mt-10 mb-6 p-8 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center mb-6">
+                        <i class="ph ph-graph text-3xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl text-white font-medium mb-3 mt-0">Simulator App</h3>
+                    <p class="text-base text-gray-400 mb-8 max-w-md">Launch the interactive application in a new tab to test different SDOF parameters in real-time.</p>
+                    
+                    <a href="sdofapp.html" class="inline-flex items-center gap-2 px-8 py-4 bg-purple-600 hover:bg-purple-500 text-white rounded-full transition-colors font-medium shadow-lg hover:shadow-purple-500/25">
+                        Open Simulator <i class="ph ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-12 pt-8 border-t border-white/10 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#StructuralDynamics</span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">#CivilEngineering</span>
+                </div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="text-sm text-gray-500 hover:text-white transition-colors flex items-center gap-1">
+                    Top <i class="ph ph-arrow-up"></i>
+                </button>
+            </footer>
+        </article>
+    </main>
+
+</body>
+</html>
